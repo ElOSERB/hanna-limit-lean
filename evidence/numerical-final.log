@@ -1,0 +1,12 @@
+P[0..64] exact literal equality and factorial bounds: PASS; P64/(64!)^2 = 0.9699006605778778
+A397242 q= 1 published initial terms= 19 direct Taylor through 16: PASS N= 1000 ratio= 0.5768154497058102712653039335508617627674737883231018378 OEIS prefix= 0.57681544970
+A397242 b-file contiguous verified rows= 501 last n= 500
+A397346 q= 2 published initial terms= 18 direct Taylor through 16: PASS N= 1000 ratio= 0.3821026608723324807837808556132151175367540971643229733 OEIS prefix= 0.382102660872332
+A397346 b-file contiguous verified rows= 521 last n= 520
+A397348 q= 3 published initial terms= 18 direct Taylor through 16: PASS N= 800 ratio= 0.2787968231045730986080019511786430403270714837716586114 OEIS prefix= 0.2787968231045730
+A397348 b-file contiguous verified rows= 401 last n= 400
+A397245 q= 4 published initial terms= 15 direct Taylor through 16: PASS N= 900 ratio= 0.2187278226536565469807101571268465410572631412464223167 OEIS prefix= 0.218727822653
+A397245 b-file contiguous verified rows= 401 last n= 400
+A397345 q= 5 published initial terms= 17 direct Taylor through 16: PASS N= 800 ratio= 0.1796743336972101770596593106340600341828139969108510846 OEIS prefix= 0.179674333697210
+A397345 b-file contiguous verified rows= 401 last n= 400
+PASS exact finite independent checks

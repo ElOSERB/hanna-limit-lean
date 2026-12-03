@@ -1,0 +1,2 @@
+HannaAudit.lean:7:82: error: unexpected token 'run_cmd'; expected 'lemma'
+HannaAudit.lean:8:0: error: unexpected local axiom List.sum._at.HannaCertificate.extend._spec_2

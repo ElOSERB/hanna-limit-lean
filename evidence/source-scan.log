@@ -1,0 +1,38 @@
+INPUT d96102b32b397f50ab923ab159ad57305a77835ca9dd3135268bbcd2c2d73532 Hanna-limit-Lean.zip
+ZIP 1118 fa3764ff6d94bd958fec8094fd48153623432817bf9e5bf3c2a34429842f67a1 hanna-limit-lean/HannaCertificate.lean
+ZIP 3215 4f7788db5a8b69f9d23389419f27c06c317d54673f786d15886a34e7e6380fa6 hanna-limit-lean/HannaConvergence.lean
+ZIP 1388 886c40b498cef90d746a4c20c66472a61bd4573280936ce9478a19592e389ba8 hanna-limit-lean/HannaEndpoint.lean
+ZIP 8893 47ac1a3b034207e2303b04093a5ea35e14052f5ae7256b5ec9487b5b962fa0ab hanna-limit-lean/HannaPrefix.lean
+ZIP 3315 e370e9cc84de6193e9c0b25db063302cbbeb1e0a0fdd92dd8225d9373ee38626 hanna-limit-lean/HannaRecurrence.lean
+ZIP 1463 b7e39b69e8db78b8fccf180a583e6f928ae2e20d7c9aaf2a350e461e62933f46 hanna-limit-lean/HannaSource.lean
+ZIP 8459 be40aa1281b8965c8fd442a8a41ebad2d5237965a578d75e405379d357ca25fa hanna-limit-lean/HannaTail.lean
+ZIP 1625 f00326c9b8e8664eb2a9b5584b38081bb145ed94bc925b282a75337496c07799 hanna-limit-lean/HannaTheorem.lean
+ZIP 1520 e3541ad794a70ee25e6f8d3113a12d1901c04e54276d74dd97c524663f0e1f3f hanna-limit-lean/HannaUnscale.lean
+ZIP 5517 c89f90233c53a80f39a07b60d6cb28744465e9871629b32d8626bf040a787d5e hanna-limit-lean/HannaWeight.lean
+ZIP 5887 4cde0ce5b203ecffcbc1b9f438b2e3d9131e6e4a27b8bbe2e0031b3a31d07ebe hanna-limit-lean/PROOF.md
+ZIP 2752 73567af5813a333ca971fa3326ad5030bff6d5dbc43b0b40dc99405ff955e3b5 hanna-limit-lean/README.md
+ZIP 407 b6d7fc6a85a04f1ad3b80562ce0264249a5f28519e74cc31351f0231ddba8225 hanna-limit-lean/VERIFIED.txt
+ZIP 25 55e97be96000b5e9e290c9e74482e5e317861499a5540353ce845471bded8cea hanna-limit-lean/lean-toolchain
+ZIP 691 21fcf9a1541f5a01965d50999e6393a1fbd09f77f00ba263704e522893e0b066 hanna-limit-lean/verify.sh
+SOURCE added HannaFormalExp.lean fc1fd46d39f09065c57ec9ebfd5ef2dd18bfa91ed8d72da1112bb8e7ceb9b79d explicit theorems: 7
+REVIEW-MATCH HannaFormalExp.lean 22 'constant' /-- Coefficientwise substitution of H (of constant term zero) into exp(X). -/
+SOURCE added HannaGenerating.lean ac5b604b9340f95d8436aeb6fc9b91ea586d7a7c36b42f90c639a02b8f567fde explicit theorems: 8
+REVIEW-MATCH HannaGenerating.lean 8 'constant' /-- The exponent in the OEIS NAME, including its constant and linear coefficients. -/
+SOURCE submitted HannaCertificate.lean fa3764ff6d94bd958fec8094fd48153623432817bf9e5bf3c2a34429842f67a1 explicit theorems: 2
+SETTING/DECIDE HannaCertificate.lean 30 set_option maxRecDepth 100000 in
+SETTING/DECIDE HannaCertificate.lean 31 set_option maxHeartbeats 0 in
+SETTING/DECIDE HannaCertificate.lean 33 decide ((table 63)[n]! ≤ (fact n)^2)) = true := by decide
+SOURCE submitted HannaConvergence.lean 4f7788db5a8b69f9d23389419f27c06c317d54673f786d15886a34e7e6380fa6 explicit theorems: 2
+SOURCE submitted HannaEndpoint.lean 886c40b498cef90d746a4c20c66472a61bd4573280936ce9478a19592e389ba8 explicit theorems: 1
+SOURCE submitted HannaPrefix.lean 47ac1a3b034207e2303b04093a5ea35e14052f5ae7256b5ec9487b5b962fa0ab explicit theorems: 7
+SETTING/DECIDE HannaPrefix.lean 8 rw [u_step h (by decide : 2 ≤ 2)]
+SETTING/DECIDE HannaPrefix.lean 28 set_option maxRecDepth 100000 in
+SETTING/DECIDE HannaPrefix.lean 29 set_option maxHeartbeats 0 in
+SETTING/DECIDE HannaPrefix.lean 33 n.val*j*P j*P (n.val-j)) := by decide
+SOURCE submitted HannaRecurrence.lean e370e9cc84de6193e9c0b25db063302cbbeb1e0a0fdd92dd8225d9373ee38626 explicit theorems: 3
+SOURCE submitted HannaSource.lean b7e39b69e8db78b8fccf180a583e6f928ae2e20d7c9aaf2a350e461e62933f46 explicit theorems: 2
+SOURCE submitted HannaTail.lean be40aa1281b8965c8fd442a8a41ebad2d5237965a578d75e405379d357ca25fa explicit theorems: 3
+SOURCE submitted HannaTheorem.lean f00326c9b8e8664eb2a9b5584b38081bb145ed94bc925b282a75337496c07799 explicit theorems: 2
+SOURCE submitted HannaUnscale.lean e3541ad794a70ee25e6f8d3113a12d1901c04e54276d74dd97c524663f0e1f3f explicit theorems: 1
+SOURCE submitted HannaWeight.lean c89f90233c53a80f39a07b60d6cb28744465e9871629b32d8626bf040a787d5e explicit theorems: 4
+INPUT comparison and archive inventory: PASS

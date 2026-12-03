@@ -1,0 +1,6 @@
+('https://api.crossref.org/works?query.bibliographic=A397346&rows=3', 0, [])
+('https://api.crossref.org/works?query.bibliographic=A397348&rows=3', 0, [])
+('https://api.crossref.org/works?query.bibliographic=A397345&rows=3', 0, [])
+('https://api.openalex.org/works?search=A397346&per_page=3', 0, [])
+('https://api.openalex.org/works?search=A397348&per_page=3', 0, [])
+('https://api.openalex.org/works?search=A397345&per_page=3', 0, [])

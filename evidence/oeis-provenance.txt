@@ -1,0 +1,5 @@
+A397242.seq 5cbc7c795d7634a4ee191e93560ebbf561d166d55520ef58d7bc3931547ca953 https://raw.githubusercontent.com/oeis/oeisdata/8ee812df7b7baa0230978903f54bbaecac927d9a/seq/A397/A397242.seq
+A397245.seq 1f06ae508b9861a6f04f2439ea00a60415723bfc658888ce780fe4055fc2d6c4 https://raw.githubusercontent.com/oeis/oeisdata/8ee812df7b7baa0230978903f54bbaecac927d9a/seq/A397/A397245.seq
+A397345.seq e6b04d5842c0d85f175811f26199ecad050b5fd8a1110b679945a3bf9c496cfb https://raw.githubusercontent.com/oeis/oeisdata/8ee812df7b7baa0230978903f54bbaecac927d9a/seq/A397/A397345.seq
+A397346.seq cdc7ba8f5bc6ea412ecea1151fce71608f2c2d425e0d3eaa20d10dd9794e2f2e https://raw.githubusercontent.com/oeis/oeisdata/8ee812df7b7baa0230978903f54bbaecac927d9a/seq/A397/A397346.seq
+A397348.seq 29e3c65e0f7a39d8bef06af75934d6b269d6174f0267828ccb428c5bbaf49ef7 https://raw.githubusercontent.com/oeis/oeisdata/8ee812df7b7baa0230978903f54bbaecac927d9a/seq/A397/A397348.seq

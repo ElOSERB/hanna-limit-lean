@@ -1,0 +1,40 @@
+2026-12-03T06:47:10Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaCertificate.olean HannaCertificate.lean
+'HannaCertificate.prefix_bound' does not depend on any axioms
+exit=0 HannaCertificate
+2026-12-03T06:48:10Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaRecurrence.olean HannaRecurrence.lean
+exit=0 HannaRecurrence
+2026-12-03T06:48:15Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaPrefix.olean HannaPrefix.lean
+'Hanna.u_prefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaPrefix
+2026-12-03T06:48:46Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaEndpoint.olean HannaEndpoint.lean
+'Hanna.u_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaEndpoint
+2026-12-03T06:48:50Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaWeight.olean HannaWeight.lean
+'hanna_middle_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaWeight
+2026-12-03T06:48:57Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaTail.olean HannaTail.lean
+'Hanna.tail_from_endpoint' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaTail
+2026-12-03T06:49:14Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaConvergence.olean HannaConvergence.lean
+'Hanna.convergence_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaConvergence
+2026-12-03T06:49:17Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaUnscale.olean HannaUnscale.lean
+'Hanna.unscaled_from_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaUnscale
+2026-12-03T06:49:20Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaSource.olean HannaSource.lean
+'Hanna.coefficients_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Hanna.source_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaSource
+2026-12-03T06:49:21Z
+lean -DwarningAsError=true -R . -o /workspace/scratch/ad09419da7db/upstream/devhanna/HannaTheorem.olean HannaTheorem.lean
+'Hanna.hanna_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit=0 HannaTheorem

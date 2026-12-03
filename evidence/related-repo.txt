@@ -1,0 +1,10 @@
+https://api.github.com/repos/dvgyl/oeis-proofs/git/trees/HEAD?recursive=1
+Tree 931b76616e14f77e0221034c18552fe9ce130502 truncated=False
+lean/Entries/A397346.lean
+lean/Families/ExpEquation.lean
+lean/docs/A397346.md
+preprints/A397346-Residues-modulo-8-for-a-self-referential-exponential
+preprints/A397346-Residues-modulo-8-for-a-self-referential-exponential/README.md
+preprints/A397346-Residues-modulo-8-for-a-self-referential-exponential/paper.pdf
+preprints/A397346-Residues-modulo-8-for-a-self-referential-exponential/source
+preprints/A397346-Residues-modulo-8-for-a-self-referential-exponential/source/paper.tex
