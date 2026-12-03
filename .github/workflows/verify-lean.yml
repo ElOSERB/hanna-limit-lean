@@ -1,0 +1,53 @@
+name: Verify Lean proofs
+
+on:
+  push:
+    paths:
+      - '.github/workflows/verify-lean.yml'
+      - 'audit/**'
+      - 'input/**'
+  pull_request:
+    paths:
+      - '.github/workflows/verify-lean.yml'
+      - 'audit/**'
+      - 'input/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Clean Lean 4.19.0 build and axiom audit
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - name: Check out the proposed revision
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Compare checked-out sources with the archived submission
+        run: |
+          mkdir -p rerun
+          python3 audit/scan.py 2>&1 | tee rerun/source-scan.log
+
+      - name: Install pinned Lean and dependency sources
+        run: python3 audit/bootstrap.py 2>&1 | tee rerun/bootstrap.log
+
+      - name: Build imported Mathlib and dependency modules from source
+        run: python3 audit/build_deps.py 2>&1 | tee rerun/dependencies.log
+
+      - name: Compile all project modules and check their axioms
+        run: python3 audit/project-build.py 2>&1 | tee rerun/project.log
+
+      - name: Save verification logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lean-verification-${{ github.run_id }}-${{ github.run_attempt }}
+          path: rerun/*.log
+          if-no-files-found: ignore
