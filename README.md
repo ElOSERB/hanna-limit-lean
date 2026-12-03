@@ -2,7 +2,7 @@
 
 A Lean 4 proof that the coefficients of Paul D. Hanna’s formal power series, divided by $q^n(n!)^2$, converge to a strictly positive finite limit for every real $q\ge 1$. The proof gives an explicit error bound uniform in the parameter after scaling by $q$.
 
-[中文数学审查报告](Hanna-Audit-Report.pdf) · [Full compilation log](Hanna-Full-Build.log) · [Download the verified project](Hanna-Reverification.zip)
+[English preprint (PDF)](paper/hanna-limits.pdf) · [LaTeX source](paper/hanna-limits.tex) · [中文数学审查报告](Hanna-Audit-Report.pdf) · [Full compilation log](Hanna-Full-Build.log) · [Download the verified project](Hanna-Reverification.zip)
 
 ## The theorem
 
@@ -41,6 +41,8 @@ Hanna recorded the finite, nonzero limit as a numerical observation. The five en
 The [original proof outline](input/hanna-limit-lean/PROOF.md) explains the endpoint cancellation, finite integer certificate and telescoping tail bound. The [original submission](input/Hanna-limit-Lean.zip) is preserved byte for byte. The supplementary formalization and its audit are in [audit/extra](audit/extra).
 
 ## Reproduce the verification
+
+The [GitHub Actions workflow](https://github.com/ElOSERB/hanna-limit-lean/actions/workflows/verify-lean.yml) starts a clean build when proof files, audit scripts or the workflow change. The run page has the build steps and downloadable logs. To start a run yourself, fork the repository, enable Actions in your fork, and choose **Verify Lean proofs → Run workflow** on its Actions tab. The workflow requires no user-supplied secrets.
 
 On Linux x86-64, in a fresh checkout with Python 3.11+, Bash, curl, GNU tar and zstd installed, run
 

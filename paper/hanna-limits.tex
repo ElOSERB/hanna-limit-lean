@@ -1,0 +1,203 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.02in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,listings,xcolor,microtype}
+\definecolor{linkblue}{HTML}{204C6A}
+\usepackage[colorlinks=true,linkcolor=linkblue,urlcolor=linkblue,citecolor=linkblue]{hyperref}
+\hypersetup{pdftitle={Positive limits for Hanna's square-weight exponential series},
+  pdfauthor={Hanna Limit Formalization Project}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\oeis}[1]{\href{https://oeis.org/#1}{\texttt{#1}}}
+\newcommand{\repo}{https://github.com/ElOSERB/hanna-limit-lean}
+\newcommand{\source}[2]{\href{\repo/blob/main/#1}{\texttt{#2}}}
+\newcommand{\Cnj}{\binom{n}{j}}
+\lstset{basicstyle=\ttfamily\small,columns=fullflexible,keepspaces=true,showstringspaces=false,
+        aboveskip=.5em,belowskip=.5em}
+\setlength{\emergencystretch}{1em}
+\title{Positive limits for Hanna's square-weight\\ exponential series}
+\author{Hanna Limit Formalization Project}
+\date{3 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Paul D. Hanna recorded numerical evidence that several sequences defined by self-referential equations involving the formal exponential have positive limits after division by a factorial square and a geometric factor. We prove this for the family indexed by every real $q\ge1$. In the normalized recurrence, the two contributions of order $1/n$ cancel at an endpoint. An integer calculation through index 64 and a bound for the remaining binomial convolution then give a summable estimate for successive differences. The proof yields explicit upper and lower bounds for the limit and an error at index $n$ of at most $50/(qn)$. A Lean~4 formalization begins with the ordinary formal power series equation.
+\end{abstract}
+
+\section{The limit problem}
+For $q\in[1,\infty)$ let $A(x)=\sum_{n\ge0}a_nx^n$ satisfy
+\begin{equation}\label{eq:source}
+ A(x)=\exp\!\left(x+\sum_{j\ge2}\left(1-\frac{1}{qj^2}\right)a_jx^j\right)
+ \quad\text{in }\RR[[x]].
+\end{equation}
+Here $a_n=[x^n]A$. The exponential is interpreted coefficientwise. In particular, no convergence in the variable $x$ is needed.
+\begin{theorem}\label{thm:main}
+For every real $q\ge1$, equation~\eqref{eq:source} determines a unique sequence of real coefficients. Put $b_n=a_n/(q^n(n!)^2)$. There is a limit $L(q)$ with
+\[
+ b_n\longrightarrow L(q),\qquad
+ \frac1{4q}\le L(q)\le\frac7{4q},\qquad
+ |b_n-L(q)|\le\frac{50}{qn}\quad (n\ge64).
+\]
+\end{theorem}
+
+The following five OEIS entries give equation~\eqref{eq:source} at integer parameters and record the finite, nonzero limit as a numerical observation~\cite{hanna}. The recurrence numbers refer to their formula fields. The displayed coefficients fix the starting index and the ordinary-series convention.
+
+\begin{center}
+\begin{tabular}{clcl}
+\toprule
+$q$ & OEIS entry & Recurrence & $a_0,a_1,a_2,a_3,a_4$\\
+\midrule
+1 & \oeis{A397242} & (6) & $1,1,2,15,244$\\
+2 & \oeis{A397346} & (7) & $1,1,4,66,2248$\\
+3 & \oeis{A397348} & (7) & $1,1,6,153,7932$\\
+4 & \oeis{A397245} & (6) & $1,1,8,276,19216$\\
+5 & \oeis{A397345} & (6) & $1,1,10,435,38020$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\section{From the formal equation to a positive recurrence}
+\begin{proposition}\label{prop:rec}
+For $q\ge1$, equation~\eqref{eq:source} is equivalent to $a_0=a_1=1$ and, for $n\ge2$,
+\begin{equation}\label{eq:rec}
+ a_n=qn\,a_{n-1}
+     +n\sum_{j=2}^{n-1}\left(qj-\frac1j\right)a_j a_{n-j}.
+\end{equation}
+These conditions have a unique solution, and every $a_n$ is positive.
+\end{proposition}
+\begin{proof}
+Write $H$ for the exponent in~\eqref{eq:source}. Since $H(0)=0$, the coefficient of $x^n$ in $\exp H$ is the finite sum $\sum_{k=0}^n [x^n]H^k/k!$. Formal differentiation gives $(\exp H)'=H'\exp H$ by the product rule on each power. The constant and linear terms of $\exp H$ are both $1$. For $n\ge2$, taking the coefficient of $x^{n-1}$ in $A'=H'A$ gives
+\[
+ na_n=a_{n-1}+\sum_{j=2}^{n}\left(j-\frac1{qj}\right)a_j a_{n-j}.
+\]
+The $j=n$ term is $(n-1/(qn))a_n$, because $a_0=1$. Subtract it from both sides and multiply by $qn$ to obtain~\eqref{eq:rec}.
+
+Conversely, the displayed coefficient identities follow from~\eqref{eq:rec}, with the constant coefficient of $A'=H'A$ supplied by $a_1=a_0=1$. Thus $A'=H'A$. For this fixed series $H$, the solution of $F'=H'F$, $F(0)=1$, is unique. Indeed, the coefficient of $x^{k-1}$ determines $k[x^k]F$ from the earlier coefficients of $F$ for every $k\ge1$. Both $A$ and $\exp H$ solve this equation, so they agree. Finally, the right side of~\eqref{eq:rec} uses only earlier coefficients. It constructs a unique solution, gives $a_2=2q$, and preserves positivity since $qj-1/j>0$ for $j\ge2$.
+\end{proof}
+
+For $n\ge1$ write $u_n=q b_n$, so that $u_1=1$ and $u_2=1/2$. Since $j!(n-j)!/n!=\Cnj^{-1}$, the normalized form of~\eqref{eq:rec} is
+\begin{equation}\label{eq:norm}
+ u_n=\frac{u_{n-1}}n+\sum_{j=2}^{n-1}
+         \frac{n(j-1/(qj))}{\Cnj^2}\,u_j u_{n-j}\qquad(n\ge2).
+\end{equation}
+For $n\ge3$ the last summand contains $u_{n-1}u_1=u_{n-1}$. Its coefficient is $(n-1)/n-1/(qn(n-1))$. Adding $1/n$ from the first term gives
+\begin{align}
+ u_n&=\left(1-\frac1{qn(n-1)}\right)u_{n-1}+R_n,\label{eq:end}\\
+ R_n&=\sum_{j=2}^{n-2}\frac{n(j-1/(qj))}{\Cnj^2}\,u_j u_{n-j}\ \ge 0 .\label{eq:r}
+\end{align}
+An empty sum is zero. Extracting this endpoint leaves a loss in~\eqref{eq:end} of order $n^{-2}$ times $u_{n-1}$.
+
+\clearpage
+\section{Uniform control of the convolution}
+\begin{lemma}\label{lem:prefix}
+For every $q\ge1$ and $1\le n\le64$, one has $0<u_n\le1$.
+\end{lemma}
+\begin{proof}
+Define integers $P_1=1$ and $P_n=n\sum_{j=1}^{n-1}j P_jP_{n-j}$ for $n\ge2$. With $W_n=P_n/(n!)^2$ this gives
+\[
+ W_n=\sum_{j=1}^{n-1}\frac{nj}{\Cnj^2}W_j W_{n-j}.
+\]
+The $j=1$ term equals $W_{n-1}/n$. The remaining weights dominate the weights in~\eqref{eq:norm}. Induction from $u_1=W_1=1$ gives $u_n\le W_n$.
+
+It remains to check 64 explicit integer inequalities. For each block $I$ of eight consecutive indices, the table gives $\lceil 1000\max_{n\in I}W_n\rceil$. All entries are at most 1000.
+\begin{center}
+\small
+\begin{tabular}{c@{\quad}rrrrrrrr}
+\toprule
+First $n$ in $I$ & 1 & 9 & 17 & 25 & 33 & 41 & 49 & 57\\
+Ceiling & 1000 & 879 & 919 & 940 & 952 & 960 & 966 & 970\\
+\bottomrule
+\end{tabular}
+\end{center}
+The complete calculation below reproduces the table with integer operations. The entry $P_0=0$ is an unused placeholder. For example, $P_2=2$, $P_3=18$ and $P_4=320$.
+\begin{lstlisting}
+from math import factorial
+P = [0, 1]
+for n in range(2, 65):
+    P.append(n * sum(j * P[j] * P[n-j] for j in range(1, n)))
+upper = []
+for n in range(1, 65):
+    d = factorial(n)**2
+    upper.append((1000*P[n] + d - 1) // d)
+assert [max(upper[i:i+8]) for i in range(0, 64, 8)] == [
+    1000, 879, 919, 940, 952, 960, 966, 970]
+\end{lstlisting}
+Together with positivity from Proposition~\ref{prop:rec}, this proves the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:weight}
+If $n\ge65$, then $S_n=\sum_{j=2}^{n-2}nj/\Cnj^2\le 12/(n(n-1))$.
+\end{lemma}
+\begin{proof}
+The two outer terms $j=2,n-2$ have denominator $\binom n2^2$. For $3\le j\le n-3$, symmetry and the ratio $\binom n{j+1}/\binom nj=(n-j)/(j+1)$ give $\Cnj\ge\binom n3$. There are at most $n$ interior terms, and every numerator is at most $n^2$. Consequently
+\[
+ S_n\le\frac{2n^2}{\binom n2^2}+\frac{n^3}{\binom n3^2}
+ =\frac{8+36n/(n-2)^2}{(n-1)^2}
+ \le\frac9{(n-1)^2}\le\frac{12}{n(n-1)}.
+\]
+For the penultimate inequality use $(n-2)^2-36n=n(n-40)+4\ge0$. The final inequality holds for $n\ge4$.
+\end{proof}
+
+\clearpage
+\section{Bounds, convergence and the remainder}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Proposition~\ref{prop:rec} gives existence and uniqueness. We prove by strong induction that $u_n\le2$ for every $n\ge1$ and, simultaneously, that for $n\ge64$,
+\begin{equation}\label{eq:envelope}
+ u_n\le 1+48\left(\frac1{64}-\frac1n\right)<\frac74 .
+\end{equation}
+Lemma~\ref{lem:prefix} supplies the indices through 64. For $n\ge65$, every factor $u_j,u_{n-j}$ in~\eqref{eq:r} has a smaller positive index. By the induction hypothesis their product is at most $4$. Since $j-1/(qj)\le j$, Lemma~\ref{lem:weight} gives
+\begin{equation}\label{eq:Rbound}
+ 0\le R_n\le 4S_n\le\frac{48}{n(n-1)} .
+\end{equation}
+Equations~\eqref{eq:end} and~\eqref{eq:Rbound} bound $u_n$ by $u_{n-1}+48/(n(n-1))$. Applying~\eqref{eq:envelope} at $n-1$ and using $1/(n(n-1))=1/(n-1)-1/n$ gives~\eqref{eq:envelope} at $n$. Its right side is below $2$, closing the induction.
+
+For $n\ge2$ put $\ell_n=1/4+1/(2n)$. At $n=2$ this equals $u_2$. For $n\ge3$ the multiplier of $u_{n-1}$ in~\eqref{eq:end} is positive. If $u_{n-1}\ge\ell_{n-1}$, then $R_n\ge0$, $q\ge1$ and $\ell_{n-1}\le1/2$ give
+\[
+ u_n\ge\ell_{n-1}-\frac{\ell_{n-1}}{qn(n-1)}
+     \ge\ell_{n-1}-\frac1{2n(n-1)}=\ell_n .
+\]
+Thus $u_n\ge1/4$ for $n\ge2$.
+
+Finally, subtract $u_{n-1}$ from~\eqref{eq:end}. For $n\ge65$ the lost term is at most $2/(n(n-1))$ in absolute value, and~\eqref{eq:Rbound} bounds the remainder. The triangle inequality gives
+\[
+ |u_n-u_{n-1}|\le\frac{50}{n(n-1)} .
+\]
+Summing this bound yields $|u_m-u_n|\le50(1/n-1/m)$ for $m\ge n\ge64$. The sequence is Cauchy in $\RR$, so it has a limit $U$. The estimates above give $1/4\le U\le7/4$. Letting $m$ tend to infinity gives $|U-u_n|\le50/n$. Taking $L(q)=U/q$ and using $q>0$ proves all three assertions.
+\end{proof}
+
+For example, Hanna reports $b_{1000}=0.382102660872332\ldots$ for $q=2$~\cite{hanna}. The theorem gives $|L(2)-b_{1000}|\le0.025$. The much more precise estimate of $L(2)$ recorded by V. Kote\v{s}ovec in the same entry is a separate numerical result.
+
+\clearpage
+\section{Sources and formal verification}
+Hanna published both the generating equations and the coefficient recurrences for the entries in Section~1. With $j=k+1$, equation~\eqref{eq:rec} reproduces the listed recurrences term by term. Goyal treats congruences for the $q=2$ sequence and discusses its analytic question~\cite{goyal}. Related formalizations treat the square-weight family and parity at specific integer parameters~\cite{family}. The result proved here concerns the positive real limit and a uniform remainder estimate for real $q\ge1$. The literature search documented in the repository found no earlier proof of this full statement. Publication priority remains open.
+
+The \href{\repo}{public repository} contains the Lean~4.19.0 proof and the source of this note. The main statement, \texttt{Hanna.limit\_of\_generating}, starts from equation~\eqref{eq:source} as an equality of formal power series over $\RR$. The following files locate the main steps.
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Argument & Lean file in the repository\\
+\midrule
+Coefficientwise formal exponential & \source{audit/extra/HannaFormalExp.lean}{HannaFormalExp.lean}\\
+Equivalence, uniqueness and final theorem & \source{audit/extra/HannaGenerating.lean}{HannaGenerating.lean}\\
+Finite integer certificate and comparison & \source{input/hanna-limit-lean/HannaPrefix.lean}{HannaPrefix.lean}\\
+Binomial convolution estimate & \source{input/hanna-limit-lean/HannaWeight.lean}{HannaWeight.lean}\\
+Uniform bounds and summable differences & \source{input/hanna-limit-lean/HannaTail.lean}{HannaTail.lean}\\
+Limit of the normalized sequence & \source{input/hanna-limit-lean/HannaConvergence.lean}{HannaConvergence.lean}\\
+Axiom audit and the five specializations & \source{audit/extra/HannaAudit.lean}{HannaAudit.lean}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The \href{\repo/actions/workflows/verify-lean.yml}{public verification workflow} compiles the imported Mathlib and dependency modules from source and reports the axioms of the project theorems. The repository also gives a separate exact comparison with 2,225 published OEIS table entries. The analytical proof uses only the integer calculation in Lemma~\ref{lem:prefix}.
+
+\paragraph{Tool disclosure.} The project used AI assistance to develop the proof and its Lean formalization, draft this manuscript and carry out the reproducibility checks. The project publishes the mathematical argument, source files and compilation logs for independent scrutiny.
+
+\begin{thebibliography}{9}
+\bibitem{hanna} P. D. Hanna, entries \oeis{A397242}, \oeis{A397346}, \oeis{A397348}, \oeis{A397245} and \oeis{A397345}, \emph{The On-Line Encyclopedia of Integer Sequences}, 2026. \href{https://github.com/oeis/oeisdata/tree/8ee812df7b7baa0230978903f54bbaecac927d9a/seq/A397}{Archived entry data}.
+\bibitem{goyal} D. D. Goyal, \emph{Residues modulo 8 for a series defined by a self-referential exponential}, 2026, especially Sections 4 and 6. \href{https://github.com/dvgyl/oeis-proofs/blob/931b76616e14f77e0221034c18552fe9ce130502/preprints/A397346-Residues-modulo-8-for-a-self-referential-exponential/paper.pdf}{Preprint}.
+\bibitem{family} trureturing, \emph{Exponential square-weight family}, documentation and formalization of the parity result for A397345, 2026. \href{https://the-omega-institute.github.io/trureturing-mdbook/Library/Recurrence/hanna2026a397family.html}{Family documentation} and \href{https://www.trureturing.org/research/oeis-a397345-square-weight-parity/}{formal proof record}.
+\end{thebibliography}
+\end{document}
